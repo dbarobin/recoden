@@ -6,6 +6,7 @@ You need Xcode 26 or later, [XcodeGen](https://github.com/yonaskolb/XcodeGen) an
 scripts/test.sh                         # all tests; --unit leaves out FFmpeg
 xcodegen && open Recoden.xcodeproj      # the app
 scripts/build.sh                        # universal installers in build/out
+scripts/click-test.sh                   # uses the built app with a real mouse; run it before every release
 ```
 
 There are no third-party packages. Run `xcodegen` again after adding or removing files in `App` or `CLI`; the project file is generated and not in Git.
