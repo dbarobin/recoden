@@ -9,8 +9,13 @@ struct MainView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(model: model)
-            if model.center.engineState != .checking, model.center.engine == nil { EngineNotice(model: model).padding(.horizontal, 20).padding(.bottom, 10) }
+            // Under a toolbar, macOS puts an invisible layer over the top of a scroll view, and it takes the
+            // clicks of everything drawn before it. These two have to stay in front of the list.
+            Group {
+                TopBar(model: model)
+                if model.center.engineState != .checking, model.center.engine == nil { EngineNotice(model: model).padding(.horizontal, 20).padding(.bottom, 10) }
+            }
+            .zIndex(1)
             HStack(spacing: 0) {
                 Group { if model.center.jobs.isEmpty { EmptyCanvas(model: model, isTargeted: isTargeted) } else { QueueView(model: model) } }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
