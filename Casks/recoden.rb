@@ -1,7 +1,7 @@
 cask "recoden" do
   # Filled in by scripts/update-cask.sh once a release is published.
-  version "0.1.0"
-  sha256 "50bbfcd1b53f6c3d31195a4fcce45d16d2a319b55d661958db156097cdebc4c4"
+  version "0.2.0"
+  sha256 "09e0b9782ef0fb1b05eeadf4df088e9ff5d73b0296f912cdf1bf5c7b81be38f6"
 
   url "https://github.com/dbarobin/recoden/releases/download/v#{version}/Recoden-#{version}.dmg"
   name "Recoden"
