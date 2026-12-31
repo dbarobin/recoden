@@ -1,0 +1,102 @@
+name: Recoden
+options:
+  bundleIdPrefix: io.github.dbarobin
+  deploymentTarget: { macOS: "14.0" }
+  developmentLanguage: en
+  createIntermediateGroups: true
+packages:
+  RecodenKit: { path: Packages/RecodenKit }
+settings:
+  base:
+    # The only place the version is set.
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    SWIFT_VERSION: "6.0"
+    ARCHS: arm64 x86_64
+    # Signs to run locally. scripts/build.sh signs releases.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_USER_SCRIPT_SANDBOXING: true
+  configs:
+    Debug: { ONLY_ACTIVE_ARCH: true }
+    Release:
+      ONLY_ACTIVE_ARCH: false
+      DEAD_CODE_STRIPPING: true
+      # Leaves out the paths of the object files, so the app is the same whatever folder it is built in.
+      OTHER_LDFLAGS: [$(inherited), -Xlinker, -S]
+targets:
+  Recoden:
+    type: application
+    platform: macOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.dbarobin.recoden
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_APP_SANDBOX: false
+        ENABLE_HARDENED_RUNTIME: true
+        CODE_SIGN_ENTITLEMENTS: App/Recoden.entitlements
+    entitlements:
+      path: App/Recoden.entitlements
+      properties:
+        com.apple.security.automation.apple-events: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, zh-Hans]
+        LSApplicationCategoryType: public.app-category.video
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: Copyright © 2026 Robin Wen. MIT License.
+        NSAppleEventsUsageDescription: Recoden adds converted files to Music and TV when you turn that on in Settings.
+        CFBundleURLTypes:
+          - { CFBundleURLName: io.github.dbarobin.recoden, CFBundleURLSchemes: [recoden], CFBundleTypeRole: Viewer }
+        # Alternate: Recoden is offered in "Open With" and on the Dock, but never becomes the default player.
+        CFBundleDocumentTypes:
+          - { CFBundleTypeName: Media file, CFBundleTypeRole: Viewer, LSHandlerRank: Alternate, LSItemContentTypes: [public.audiovisual-content, public.image, com.adobe.pdf, org.matroska.mkv, org.webmproject.webm] }
+          - { CFBundleTypeName: Folder, CFBundleTypeRole: Viewer, LSHandlerRank: Alternate, LSItemContentTypes: [public.folder] }
+        # In Finder: right-click > Services, or Quick Actions.
+        NSServices:
+          - NSMessage: convertFiles
+            NSPortName: Recoden
+            NSMenuItem: { default: Convert with Recoden }
+            NSRequiredContext: {}
+            NSSendFileTypes: [public.audiovisual-content, public.image, com.adobe.pdf, public.folder, org.matroska.mkv, org.webmproject.webm]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: org.matroska.mkv
+            UTTypeDescription: Matroska video
+            UTTypeConformsTo: [public.movie]
+            UTTypeTagSpecification: { public.filename-extension: [mkv], public.mime-type: [video/x-matroska] }
+          - UTTypeIdentifier: org.webmproject.webm
+            UTTypeDescription: WebM video
+            UTTypeConformsTo: [public.movie]
+            UTTypeTagSpecification: { public.filename-extension: [webm], public.mime-type: [video/webm] }
+    dependencies:
+      - package: RecodenKit
+        product: RecodenKit
+      # Not in Contents/MacOS: "recoden" and "Recoden" are the same file name on most disks.
+      - target: RecodenCLI
+        embed: true
+        link: false
+        copy: { destination: wrapper, subpath: Contents/Helpers }
+  RecodenCLI:
+    type: tool
+    platform: macOS
+    sources: [CLI]
+    settings:
+      base:
+        PRODUCT_NAME: recoden
+        PRODUCT_MODULE_NAME: RecodenCLI
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.dbarobin.recoden.cli
+        ENABLE_HARDENED_RUNTIME: true
+        SKIP_INSTALL: true
+    dependencies:
+      - package: RecodenKit
+        product: RecodenCore
+schemes:
+  Recoden:
+    build: { targets: { Recoden: all } }
+    run: { config: Debug }
+    archive: { config: Release }
