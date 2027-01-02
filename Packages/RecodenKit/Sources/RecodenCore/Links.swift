@@ -6,6 +6,7 @@ public enum Links {
     public static let releases = repository.appending(path: "releases")
     public static let license = repository.appending(path: "blob/main/LICENSE")
     public static let privacy = URL(string: "https://github.com/dbarobin/recoden#privacy")!
+    public static let sponsors = URL(string: "https://github.com/sponsors/dbarobin")!
     public static let donation = URL(string: "https://ko-fi.com/robinwen")!
     public static let latestRelease = URL(string: "https://api.github.com/repos/dbarobin/recoden/releases/latest")!
     public static let ffmpeg = URL(string: "https://ffmpeg.org/legal.html")!
