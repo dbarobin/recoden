@@ -6,7 +6,7 @@
 
 **任意格式进，所需格式出。**
 
-[安装](#安装) · [捐赠](https://ko-fi.com/robinwen) · [English](README.md)
+[安装](#安装) · [赞助](https://github.com/sponsors/dbarobin) · [捐赠](https://ko-fi.com/robinwen) · [English](README.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/main-zh-Hans-dark.png">
@@ -98,7 +98,7 @@ Homebrew 会安装 `recoden` 命令。在访达中，右键点按文件并选择
 
 ## 支持
 
-如果 Recoden 帮到了你，欢迎[在 Ko-fi 请我喝杯咖啡](https://ko-fi.com/robinwen)。
+如果 Recoden 帮到了你，欢迎[在 GitHub 上赞助我](https://github.com/sponsors/dbarobin)，或[在 Ko-fi 请我喝杯咖啡](https://ko-fi.com/robinwen)。
 
 ## 许可证
 
