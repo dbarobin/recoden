@@ -380,8 +380,11 @@ struct DonationPage: View {
                 .frame(width: 108, height: 108).background { Circle().fill(Theme.prism).opacity(0.14) }.overlay(Circle().strokeBorder(Theme.prism.opacity(0.5), lineWidth: 1))
             Text(tr("donate.title")).font(.system(size: 18, weight: .semibold))
             Text(tr("donate.hint")).font(.system(size: 13)).foregroundStyle(Theme.secondary).multilineTextAlignment(.center).frame(maxWidth: 380)
-            Button { NSWorkspace.shared.open(Links.donation) } label: { Label(tr("donate.action"), systemImage: "arrow.up.right") }.buttonStyle(BrandButtonStyle())
-            Text(verbatim: "ko-fi.com/robinwen").font(.system(size: 12)).foregroundStyle(Theme.secondary).textSelection(.enabled)
+            HStack(spacing: 10) {
+                Button { NSWorkspace.shared.open(Links.sponsors) } label: { Label(tr("donate.sponsor"), systemImage: "arrow.up.right") }.buttonStyle(BrandButtonStyle())
+                Button { NSWorkspace.shared.open(Links.donation) } label: { Label(tr("donate.action"), systemImage: "arrow.up.right") }.buttonStyle(QuietButtonStyle())
+            }
+            Text(verbatim: "github.com/sponsors/dbarobin · ko-fi.com/robinwen").font(.system(size: 12)).foregroundStyle(Theme.secondary).textSelection(.enabled)
             SettingsGroup(title: tr("donate.other")) {
                 SettingsRow("donate.star", caption: "donate.star.hint") { Button(tr("about.repository")) { NSWorkspace.shared.open(Links.repository) }.buttonStyle(QuietButtonStyle()) }
                 SettingsRow("donate.report", caption: "donate.report.hint") { Button(tr("about.feedback")) { NSWorkspace.shared.open(Links.issues) }.buttonStyle(QuietButtonStyle()) }

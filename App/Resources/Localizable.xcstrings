@@ -1838,13 +1838,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recoden is free. If it helps you, you can buy the author a coffee."
+            "value" : "Recoden is free. If it helps you, you can support the author."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recoden 免费开源。如果它帮到了你，欢迎请作者喝杯咖啡。"
+            "value" : "Recoden 免费开源。如果它帮到了你，欢迎赞助作者。"
           }
         }
       }
@@ -1896,6 +1896,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "清楚的描述和代码一样有帮助。"
+          }
+        }
+      }
+    },
+    "donate.sponsor" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sponsor on GitHub"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 GitHub 上赞助"
           }
         }
       }
